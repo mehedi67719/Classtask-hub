@@ -1,9 +1,10 @@
 import React from 'react';
+import StudentHome from './Student/StudentHome';
 
 const Home = () => {
     return (
         <div>
-            this is home page
+           <StudentHome/>
         </div>
     );
 };

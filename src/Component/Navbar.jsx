@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 const Navbar = ({ user }) => {
-  const role = user?.role || "student";
+  const role = user?.role || "teacher";
 
   return (
     <nav className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 border-b border-indigo-400/30 shadow-lg sticky top-0 z-50">
