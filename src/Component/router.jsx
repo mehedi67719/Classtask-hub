@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router";
 import Root from "./Root";
 import Home from "../Pages/Home";
 import Tasks from "../Pages/Tasks";
-import Mysubmission from "../Pages/Mysubmission";
+import Mysubmission from "../Pages/Student/Mysubmission";
 import login from "../Pages/login";
 import Register from "../Pages/Register";
 
