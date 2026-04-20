@@ -4,6 +4,7 @@ import Home from "../Pages/Home";
 import Tasks from "../Pages/Tasks";
 import Mysubmission from "../Pages/Mysubmission";
 import login from "../Pages/login";
+import Register from "../Pages/Register";
 
  export const router = createBrowserRouter([
   {
@@ -25,6 +26,10 @@ import login from "../Pages/login";
         {
             path:'/login',
             Component:login
+        },
+        {
+            path:'/register',
+            Component:Register
         }
     ]
   },
