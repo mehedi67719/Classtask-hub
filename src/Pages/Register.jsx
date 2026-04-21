@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
-import { 
-  Mail, 
-  Lock, 
-  Eye, 
-  EyeOff, 
+import {
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
   GraduationCap,
   User,
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   CheckCircle,
   AlertCircle
 } from 'lucide-react';
+import { register } from '../Component/Api/Authentaction';
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -37,10 +38,29 @@ const Register = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (validateForm()) {
-      console.log('Registration attempt:', { ...formData, role });
+      const result = await register(
+        formData.name,
+        formData.email,
+        formData.password,
+        role
+      );
+
+      if (result.success) {
+        alert("Registration Successful");
+
+        console.log(result.data);
+
+        // optional: redirect to login
+        // navigate('/login')
+
+      } else {
+        alert(result.message);
+      }
     }
   };
 
@@ -60,7 +80,7 @@ const Register = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
-        
+
         <div className="text-center">
           <div className="flex justify-center mb-4">
             <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-3 shadow-lg">
@@ -76,26 +96,24 @@ const Register = () => {
         </div>
 
         <div className="bg-white rounded-2xl shadow-xl p-8 space-y-6">
-          
+
           <div className="flex gap-3 p-1 bg-gray-100 rounded-lg">
             <button
               onClick={() => setRole('student')}
-              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
-                role === 'student'
+              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${role === 'student'
                   ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md'
                   : 'text-gray-600 hover:bg-gray-200'
-              }`}
+                }`}
             >
               <GraduationCap className="w-4 h-4 inline mr-2" />
               Student
             </button>
             <button
               onClick={() => setRole('teacher')}
-              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
-                role === 'teacher'
+              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${role === 'teacher'
                   ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
                   : 'text-gray-600 hover:bg-gray-200'
-              }`}
+                }`}
             >
               <User className="w-4 h-4 inline mr-2" />
               Teacher
@@ -117,9 +135,8 @@ const Register = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className={`block w-full pl-10 pr-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${
-                    errors.name ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`block w-full pl-10 pr-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${errors.name ? 'border-red-500' : 'border-gray-300'
+                    }`}
                   placeholder="John Doe"
                 />
               </div>
@@ -145,9 +162,8 @@ const Register = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className={`block w-full pl-10 pr-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${
-                    errors.email ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`block w-full pl-10 pr-3 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${errors.email ? 'border-red-500' : 'border-gray-300'
+                    }`}
                   placeholder="you@example.com"
                 />
               </div>
@@ -173,9 +189,8 @@ const Register = () => {
                   value={formData.password}
                   onChange={handleChange}
                   required
-                  className={`block w-full pl-10 pr-10 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${
-                    errors.password ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`block w-full pl-10 pr-10 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${errors.password ? 'border-red-500' : 'border-gray-300'
+                    }`}
                   placeholder="••••••••"
                 />
                 <button
@@ -213,9 +228,8 @@ const Register = () => {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   required
-                  className={`block w-full pl-10 pr-10 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${
-                    errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`block w-full pl-10 pr-10 py-2.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
+                    }`}
                   placeholder="••••••••"
                 />
                 <button

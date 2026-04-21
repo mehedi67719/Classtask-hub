@@ -1,30 +1,73 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router';
-import { 
-  Mail, 
-  Lock, 
-  Eye, 
-  EyeOff, 
+import React, { useContext, useState } from 'react';
+import { Link,  useNavigate } from 'react-router';
+import {
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
   GraduationCap,
   User,
   ArrowRight
 } from 'lucide-react';
+import { login } from '../Component/Api/Authentaction';
+import { AuthContext } from '../Component/AuthContext';
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('student');
+  const [loading, setLoading] = useState(false)
+  const { setUser } = useContext(AuthContext);
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login attempt:', { email, password, role });
+
+    try {
+      setLoading(true);
+
+      const data = await login(email, password);
+
+      if (!data) {
+        alert("Login failed ❌");
+        return;
+      }
+
+      alert("Login successful 🎉");
+
+      console.log("User:", data.user);
+
+   
+      localStorage.setItem("token", data.session.access_token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+     
+      setUser(data.user);
+
+     
+      navigate("/dashboard");
+
+      setEmail("");
+      setPassword("");
+
+    } catch (error) {
+      alert("Error: " + error.message);
+    } finally {
+      setLoading(false);
+    }
   };
+
+
+
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
-        
+
         <div className="text-center">
           <div className="flex justify-center mb-4">
             <div className="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-3 shadow-lg">
@@ -40,26 +83,24 @@ const Login = () => {
         </div>
 
         <div className="bg-white rounded-2xl shadow-xl p-8 space-y-6">
-          
+
           <div className="flex gap-3 p-1 bg-gray-100 rounded-lg">
             <button
               onClick={() => setRole('student')}
-              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
-                role === 'student'
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md'
-                  : 'text-gray-600 hover:bg-gray-200'
-              }`}
+              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${role === 'student'
+                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md'
+                : 'text-gray-600 hover:bg-gray-200'
+                }`}
             >
               <User className="w-4 h-4 inline mr-2" />
               Student
             </button>
             <button
               onClick={() => setRole('teacher')}
-              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
-                role === 'teacher'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
-                  : 'text-gray-600 hover:bg-gray-200'
-              }`}
+              className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${role === 'teacher'
+                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
+                : 'text-gray-600 hover:bg-gray-200'
+                }`}
             >
               <GraduationCap className="w-4 h-4 inline mr-2" />
               Teacher
